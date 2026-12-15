@@ -1,0 +1,34 @@
+.garage-heading,
+.garage-car {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.garage-form {
+    max-width: 520px;
+    margin-bottom: 16px;
+}
+
+.garage-list {
+    display: grid;
+    gap: 12px;
+}
+
+.garage-car p {
+    margin-top: 6px;
+}
+
+.garage-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.garage-delete {
+    color: #b91c1c;
+}
+
+.garage-error {
+    margin-bottom: 12px;
+}
