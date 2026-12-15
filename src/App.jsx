@@ -1,10 +1,10 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
-import Dashboard from './pages/Dashboard';
-import Garage from './pages/Garage';
-import Expenses from './pages/Expenses';
-import Statistics from './pages/Statistics';
+import Dashboard from './Pages/Dashboard';
+import Garage from './Pages/Garage';
+import Expenses from './Pages/Expenses';
+import Statistics from './Pages/Statistics';
 import './App.css';
 
 function App() {
