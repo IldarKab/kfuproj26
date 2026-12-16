@@ -1,16 +1,32 @@
-# React + Vite
+# AutoLog
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+AutoLog — учебное веб-приложение для учёта расходов на автомобиль. Идея простая: записывать заправки, ремонт и обслуживание в одном месте, чтобы потом посмотреть, сколько денег уходит на каждую машину.
 
-Currently, two official plugins are available:
+## Что есть в приложении
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Обзор** — расходы за текущий месяц, сравнение с прошлым месяцем и последние записи.
+- **Гараж** — добавление и редактирование автомобилей. Из карточки машины можно перейти к её расходам.
+- **Расходы** — добавление, изменение и удаление записей. Историю можно отфильтровать по машине, категории и датам.
+- **Статистика** — суммы по месяцам и категориям. Можно выбрать машину и период.
+- **Админка** — добавление, переименование и отключение категорий. Если отключить категорию, старые записи с ней останутся в истории.
 
-## React Compiler
+После регистрации у пользователя пустой гараж. Он видит только свои автомобили и расходы.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Как устроен проект
 
-## Expanding the ESLint configuration
+Интерфейс написан на React и запускается через Vite. Supabase используется для регистрации, входа и работы с PostgreSQL. В базе есть таблицы профилей, машин, расходов и категорий. Расход связан с автомобилем и категорией, а правила доступа в базе ограничивают работу с личными записями.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `src/Pages` — страницы приложения.
+- `src/components` — боковое меню и шапка.
+- `src/lib` — подключение к Supabase и загрузка данных для сводки и статистики.
+- `supabase/migrations` — SQL-файл, который создаёт таблицы, категории и правила доступа.
+
+## Как запустить локально
+
+1. Установить Node.js 24 и выполнить `npm ci` в корне проекта.
+2. Создать проект в Supabase. В его SQL Editor один раз выполнить файл [`20260101000000_initial_schema.sql`](supabase/migrations/20260101000000_initial_schema.sql).
+3. Скопировать `.env.example` в `.env.local`. Вписать адрес проекта в `VITE_SUPABASE_URL`, а ключ Publishable — в `VITE_SUPABASE_PUBLISHABLE_KEY`.
+4. Запустить `npm run dev` и открыть адрес из терминала, обычно `http://localhost:5173`.
+5. Для подтверждения почты указать адрес локального сайта в Supabase → Authentication → URL Configuration.
+
+Чтобы проверить админку в своём проекте Supabase, нужно зарегистрировать аккаунт и установить ему `role = 'admin'` в таблице `profiles`. После обновления страницы в меню появится пункт «Админка».

@@ -12,7 +12,6 @@ function Sidebar({ isAdmin }) {
     return (
         <aside className="sidebar">
             <div className="logo">
-                <Car size={28} />
                 <span>AutoLog</span>
             </div>
 
