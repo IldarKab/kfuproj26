@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import './Expenses.css';
-
-const expenseColumns = 'id, car_id, category_id, amount, spent_on, description';
+import { expenseColumns, loadExpenseHistory } from '../lib/expenseData';
 
 const currencyFormat = new Intl.NumberFormat('ru-RU', {
     style: 'currency',
@@ -15,26 +14,6 @@ const dateFormat = new Intl.DateTimeFormat('ru-RU', {
 });
 
 const localDateFormat = new Intl.DateTimeFormat('sv-SE');
-
-async function loadExpenseHistory(signal) {
-    const pageSize = 500;
-    const history = [];
-
-    for (let offset = 0; ; offset += pageSize) {
-        const { data, error } = await supabase
-            .from('expenses')
-            .select(expenseColumns)
-            .order('spent_on', { ascending: false })
-            .order('id')
-            .range(offset, offset + pageSize - 1)
-            .abortSignal(signal);
-
-        if (error) throw error;
-
-        history.push(...data);
-        if (data.length < pageSize) return history;
-    }
-}
 
 function Expenses() {
     const [searchParams, setSearchParams] = useSearchParams();

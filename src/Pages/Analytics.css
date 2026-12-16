@@ -1,0 +1,39 @@
+.analytics-heading,
+.analytics-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.analytics-link {
+    text-decoration: none;
+}
+
+.analytics-list {
+    display: grid;
+    gap: 12px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.analytics-row p,
+.analytics-empty {
+    margin-top: 6px;
+}
+
+.analytics-charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.analytics-bar meter {
+    display: block;
+    width: 100%;
+    height: 14px;
+    margin-top: 4px;
+    accent-color: #2563eb;
+}
