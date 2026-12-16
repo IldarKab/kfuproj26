@@ -6,6 +6,7 @@ import {
   Route,
   Routes,
   useLocation,
+  useOutletContext,
 } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
@@ -14,12 +15,37 @@ import Garage from './Pages/Garage';
 import Expenses from './Pages/Expenses';
 import Statistics from './Pages/Statistics';
 import AuthPage from './Pages/AuthPage';
+import AdminCategories from './Pages/AdminCategories';
 import { supabase } from './lib/supabase';
 import './App.css';
 
-function AppLayout() {
+function AppLayout({ userId }) {
+  const [roleStatus, setRoleStatus] = useState('loading');
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadRole() {
+      try {
+        const { data, error } = await supabase
+            .from('profiles')
+            .select('role')
+            .eq('id', userId)
+            .abortSignal(controller.signal)
+            .single();
+
+        if (error) throw error;
+        if (!controller.signal.aborted) setRoleStatus(data.role);
+      } catch {
+        if (!controller.signal.aborted) setRoleStatus('error');
+      }
+    }
+
+    loadRole();
+    return () => controller.abort();
+  }, [userId]);
 
   async function handleSignOut() {
     setError('');
@@ -39,7 +65,7 @@ function AppLayout() {
 
   return (
       <div className="app">
-        <Sidebar />
+        <Sidebar isAdmin={roleStatus === 'admin'} />
 
         <main className="main-content">
           <Header />
@@ -56,7 +82,7 @@ function AppLayout() {
               </button>
             </div>
 
-            <Outlet />
+            <Outlet context={roleStatus} />
           </div>
         </main>
       </div>
@@ -76,7 +102,25 @@ function ProtectedLayout({ session }) {
     );
   }
 
-  return <AppLayout />;
+  return <AppLayout key={session.user.id} userId={session.user.id} />;
+}
+
+function AdminRoute() {
+  const roleStatus = useOutletContext();
+
+  if (roleStatus === 'loading') {
+    return <p role="status">Проверяем доступ…</p>;
+  }
+
+  if (roleStatus === 'error') {
+    return <p role="alert">Не удалось проверить роль. Обновите страницу.</p>;
+  }
+
+  if (roleStatus !== 'admin') {
+    return <p role="alert">Этот раздел доступен администраторам.</p>;
+  }
+
+  return <AdminCategories />;
 }
 
 function AuthRoute({ mode, session }) {
@@ -126,6 +170,7 @@ function App() {
             <Route path="/garage" element={<Garage />} />
             <Route path="/expenses" element={<Expenses />} />
             <Route path="/statistics" element={<Statistics />} />
+            <Route path="/admin" element={<AdminRoute />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />

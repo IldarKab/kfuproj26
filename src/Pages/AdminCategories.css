@@ -1,0 +1,26 @@
+.category-form {
+    max-width: 460px;
+    margin-bottom: 16px;
+}
+
+.category-list {
+    display: grid;
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.category-item,
+.category-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.category-item {
+    justify-content: space-between;
+}
+
+.category-item p {
+    margin-top: 4px;
+}

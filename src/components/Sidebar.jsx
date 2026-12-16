@@ -4,10 +4,11 @@ import {
     LayoutDashboard,
     Wallet,
     ChartColumn,
-    Warehouse
+    Warehouse,
+    ShieldCheck,
 } from 'lucide-react';
 
-function Sidebar() {
+function Sidebar({ isAdmin }) {
     return (
         <aside className="sidebar">
             <div className="logo">
@@ -37,6 +38,13 @@ function Sidebar() {
                     <ChartColumn size={20} />
                     Статистика
                 </NavLink>
+
+                {isAdmin && (
+                    <NavLink to="/admin">
+                        <ShieldCheck size={20} />
+                        Админка
+                    </NavLink>
+                )}
             </nav>
 
             <div className="sidebar-footer">
