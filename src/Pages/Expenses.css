@@ -1,0 +1,70 @@
+.expenses-heading,
+.expense-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.expense-form {
+    max-width: 520px;
+    margin-bottom: 16px;
+}
+
+.expense-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.expense-filters label {
+    display: grid;
+    gap: 6px;
+}
+
+.expense-form select,
+.expense-form textarea,
+.expense-filters select,
+.expense-filters input {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    font: inherit;
+    color: inherit;
+}
+
+.expense-form textarea {
+    resize: vertical;
+}
+
+.expense-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.expense-list,
+.expense-item-end {
+    display: grid;
+    gap: 12px;
+}
+
+.expense-item-end {
+    justify-items: end;
+}
+
+.expense-item p {
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+}
+
+.expense-error,
+.expense-total {
+    margin-bottom: 12px;
+}
+
+.expense-delete {
+    color: #b91c1c;
+}

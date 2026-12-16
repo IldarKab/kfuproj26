@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Car } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import './Garage.css';
+import { Link } from 'react-router-dom';
 
 const carColumns = 'id, brand, model, year, mileage';
 
@@ -233,6 +234,11 @@ function Garage() {
                         </div>
 
                         <div className="garage-actions">
+                            <Link className="logout-button"
+                                to={`/expenses?car=${car.id}`}
+                            >
+                                Расходы
+                            </Link>
                             <button
                                 type="button"
                                 className="logout-button"
